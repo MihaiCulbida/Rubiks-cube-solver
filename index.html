@@ -3,9 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Rubik's-cube-solver</title>
+    <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-    <div class="cube"></div>
+    <h1>Rubik's Cube</h1>
+    <canvas id="myCanvas"></canvas>
+
+<script src="src/viewport.js"></script>
+<script src="src/items/cube.js"></script>
+
+<script>
+
+    myCanvas.width = 600;
+    myCanvas.height = 600;
+
+    const ctx = myCanvas.getContext("2d");
+
+    const viewport = new Viewport(myCanvas);
+    const cube = new Cube(200);
+
+    animate();
+
+    function animate() {
+        viewport.reset();
+        cube.draw(ctx, viewport);
+        requestAnimationFrame(animate);
+    }
+</script>
 </body>
 </html>
