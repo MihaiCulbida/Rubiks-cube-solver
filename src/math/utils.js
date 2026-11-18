@@ -1,0 +1,36 @@
+function lerp(a, b, t) {
+    return a + (b - a) * t;
+}
+
+function dot3d(p1, p2) {
+    return p1.x * p2.x + p1.y * p2.y + p1.z * p2.z;
+}
+
+function magnitude3d(p) {
+    return Math.hypot(p.x, p.y, p.z);
+}
+
+function normalize3d(p) {
+    const m = magnitude3d(p);
+    return new Point3D(p.x / m, p.y / m, p.z / m);
+}
+
+function rotateX(p, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return new Point3D(
+        p.x,
+        p.y * cos - p.z * sin,
+        p.y * sin + p.z * cos
+    );
+}
+
+function rotateY(p, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return new Point3D(
+        p.x * cos + p.z * sin,
+        p.y,
+        -p.x * sin + p.z * cos
+    );
+}
