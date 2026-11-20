@@ -6,6 +6,14 @@ function dot3d(p1, p2) {
     return p1.x * p2.x + p1.y * p2.y + p1.z * p2.z;
 }
 
+function subtract3d(p1, p2) {
+    return new Point3D(p1.x - p2.x, p1.y - p2.y, p1.z - p2.z);
+}
+
+function scale3d(p, scaler) {
+    return new Point3D(p.x * scaler, p.y * scaler, p.z * scaler);
+}
+
 function magnitude3d(p) {
     return Math.hypot(p.x, p.y, p.z);
 }
