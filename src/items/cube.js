@@ -40,11 +40,14 @@ class Cube {
 
     draw(ctx, viewport) {
         const rotated = this.points.map((p) => viewport.transform(p));
+        const camera = viewport.getCameraPosition();
 
         for (const face of this.faces) {
             const normal = viewport.transform(face.normal);
 
-            if (normal.z <= 0) {
+            const faceCenter = scale3d(normal, this.size / 2);
+            const toCamera = subtract3d(camera, faceCenter);
+            if (dot3d(normal, toCamera) <= 0) {
                 continue;
             }
 
@@ -58,7 +61,7 @@ class Cube {
             const poly = new Polygon(
                 face.indices.map((i) => viewport.project(rotated[i]))
             );
-            poly.draw(ctx, { fill: color, stroke: "#444", lineWidth: 2, join: "round" });
+            poly.draw(ctx, { fill: color, stroke: "#000", lineWidth: 2, join: "round" });
         }
     }
 }

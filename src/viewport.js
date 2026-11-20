@@ -23,6 +23,10 @@ class Viewport {
         return rotateX(rotateY(point, this.rotation.y), this.rotation.x);
     }
 
+    getCameraPosition() {
+        return new Point3D(0, 0, this.cameraDistance);
+    }
+
     project(point) {
         const scaler = (this.focal * this.zoom) / (this.cameraDistance - point.z);
         return new Point(
