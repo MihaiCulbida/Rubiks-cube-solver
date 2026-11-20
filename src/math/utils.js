@@ -2,6 +2,10 @@ function lerp(a, b, t) {
     return a + (b - a) * t;
 }
 
+function lerp3d(A, B, t) {
+    return new Point3D(lerp(A.x, B.x, t), lerp(A.y, B.y, t), lerp(A.z, B.z, t));
+}
+
 function dot3d(p1, p2) {
     return p1.x * p2.x + p1.y * p2.y + p1.z * p2.z;
 }
