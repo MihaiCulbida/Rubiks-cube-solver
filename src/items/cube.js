@@ -3,7 +3,6 @@ class Cube {
         this.size = size;
         this.points = this.#generatePoints();
         this.faces = this.#generateFaces();
-
         this.light = normalize3d(new Point3D(-0.4, -0.6, 0.7));
     }
 
@@ -22,13 +21,20 @@ class Cube {
     }
 
     #generateFaces() {
+        const white = { r: 245, g: 245, b: 245 };
+        const yellow = { r: 255, g: 213, b: 0 };
+        const red = { r: 183, g: 18, b: 52 };
+        const orange = { r: 255, g: 88, b: 0 };
+        const green = { r: 0, g: 155, b: 72 };
+        const blue = { r: 0, g: 70, b: 173 };
+
         return [
-            { indices: [4, 5, 6, 7], normal: new Point3D(0, 0, 1) },
-            { indices: [1, 0, 3, 2], normal: new Point3D(0, 0, -1) },
-            { indices: [5, 1, 2, 6], normal: new Point3D(1, 0, 0) },
-            { indices: [0, 4, 7, 3], normal: new Point3D(-1, 0, 0) },
-            { indices: [0, 1, 5, 4], normal: new Point3D(0, -1, 0) },
-            { indices: [7, 6, 2, 3], normal: new Point3D(0, 1, 0) }
+            { indices: [4, 5, 6, 7], normal: new Point3D(0, 0, 1), color: green },
+            { indices: [1, 0, 3, 2], normal: new Point3D(0, 0, -1), color: blue },
+            { indices: [5, 1, 2, 6], normal: new Point3D(1, 0, 0), color: red },
+            { indices: [0, 4, 7, 3], normal: new Point3D(-1, 0, 0), color: orange },
+            { indices: [0, 1, 5, 4], normal: new Point3D(0, -1, 0), color: white },
+            { indices: [7, 6, 2, 3], normal: new Point3D(0, 1, 0), color: yellow }
         ];
     }
 
@@ -37,13 +43,17 @@ class Cube {
 
         for (const face of this.faces) {
             const normal = viewport.transform(face.normal);
+
             if (normal.z <= 0) {
                 continue;
             }
 
             const brightness = Math.max(0, dot3d(normal, this.light));
-            const value = Math.round(lerp(200, 245, brightness));
-            const color = "rgb(" + value + "," + value + "," + value + ")";
+            const shade = lerp(0.75, 1, brightness);
+            const color = "rgb(" +
+                Math.round(face.color.r * shade) + "," +
+                Math.round(face.color.g * shade) + "," +
+                Math.round(face.color.b * shade) + ")";
 
             const poly = new Polygon(
                 face.indices.map((i) => viewport.project(rotated[i]))
