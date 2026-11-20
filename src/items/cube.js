@@ -38,6 +38,17 @@ class Cube {
         ];
     }
 
+    #drawLine(ctx, viewport, p1, p2) {
+        const q1 = viewport.project(p1);
+        const q2 = viewport.project(p2);
+        ctx.beginPath();
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 2;
+        ctx.moveTo(q1.x, q1.y);
+        ctx.lineTo(q2.x, q2.y);
+        ctx.stroke();
+    }
+
     draw(ctx, viewport) {
         const rotated = this.points.map((p) => viewport.transform(p));
         const camera = viewport.getCameraPosition();
@@ -62,6 +73,13 @@ class Cube {
                 face.indices.map((i) => viewport.project(rotated[i]))
             );
             poly.draw(ctx, { fill: color, stroke: "#000", lineWidth: 2, join: "round" });
+
+            const [a, b, c, d] = face.indices.map((i) => rotated[i]);
+            for (let i = 1; i < 3; i++) {
+                const t = i / 3;
+                this.#drawLine(ctx, viewport, lerp3d(a, d, t), lerp3d(b, c, t));
+                this.#drawLine(ctx, viewport, lerp3d(a, b, t), lerp3d(d, c, t));
+            }
         }
     }
 }
