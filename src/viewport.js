@@ -54,6 +54,7 @@ class Viewport {
             const sensitivity = 0.01;
             this.rotation.y += evt.movementX * sensitivity;
             this.rotation.x -= evt.movementY * sensitivity;
+            this.rotation.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, this.rotation.x));
         }
     }
 
