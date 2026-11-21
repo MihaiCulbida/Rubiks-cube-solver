@@ -1,85 +1,107 @@
 class Cube {
-    constructor(size = 200) {
-        this.size = size;
-        this.points = this.#generatePoints();
-        this.faces = this.#generateFaces();
+    constructor(cubieSize = 70) {
+        this.cubieSize = cubieSize;
+        this.cubies = this.#generateCubies();
         this.light = normalize3d(new Point3D(-0.4, -0.6, 0.7));
+
+        this.moves = {
+            R: { axis: "x", layer: 1, dir: 1 },
+            L: { axis: "x", layer: -1, dir: -1 },
+            U: { axis: "y", layer: -1, dir: -1 },
+            D: { axis: "y", layer: 1, dir: 1 },
+            F: { axis: "z", layer: 1, dir: 1 },
+            B: { axis: "z", layer: -1, dir: -1 },
+            M: { axis: "x", layer: 0, dir: -1 },
+            E: { axis: "y", layer: 0, dir: 1 },
+            S: { axis: "z", layer: 0, dir: 1 }
+        };
+
+        this.queue = [];
+        this.current = null;
+        this.turnSpeed = Math.PI / 2 / 15;
     }
 
-    #generatePoints() {
-        const r = this.size / 2;
-        return [
-            new Point3D(-r, -r, -r),
-            new Point3D(r, -r, -r),
-            new Point3D(r, r, -r),
-            new Point3D(-r, r, -r),
-            new Point3D(-r, -r, r),
-            new Point3D(r, -r, r),
-            new Point3D(r, r, r),
-            new Point3D(-r, r, r)
-        ];
+    #generateCubies() {
+        const cubies = [];
+        for (let x = -1; x <= 1; x++) {
+            for (let y = -1; y <= 1; y++) {
+                for (let z = -1; z <= 1; z++) {
+                    cubies.push(new Cubie(x, y, z, this.cubieSize));
+                }
+            }
+        }
+        return cubies;
     }
 
-    #generateFaces() {
-        const white = { r: 245, g: 245, b: 245 };
-        const yellow = { r: 255, g: 213, b: 0 };
-        const red = { r: 183, g: 18, b: 52 };
-        const orange = { r: 255, g: 88, b: 0 };
-        const green = { r: 0, g: 155, b: 72 };
-        const blue = { r: 0, g: 70, b: 173 };
-
-        return [
-            { indices: [4, 5, 6, 7], normal: new Point3D(0, 0, 1), color: green },
-            { indices: [1, 0, 3, 2], normal: new Point3D(0, 0, -1), color: blue },
-            { indices: [5, 1, 2, 6], normal: new Point3D(1, 0, 0), color: red },
-            { indices: [0, 4, 7, 3], normal: new Point3D(-1, 0, 0), color: orange },
-            { indices: [0, 1, 5, 4], normal: new Point3D(0, -1, 0), color: white },
-            { indices: [7, 6, 2, 3], normal: new Point3D(0, 1, 0), color: yellow }
-        ];
+    move(name) {
+        const base = this.moves[name[0]];
+        if (!base) {
+            return;
+        }
+        const prime = name.endsWith("'");
+        this.queue.push({
+            axis: base.axis,
+            layer: base.layer,
+            dir: prime ? -base.dir : base.dir,
+            angle: 0
+        });
     }
 
-    #drawLine(ctx, viewport, p1, p2) {
-        const q1 = viewport.project(p1);
-        const q2 = viewport.project(p2);
-        ctx.beginPath();
-        ctx.strokeStyle = "#000";
-        ctx.lineWidth = 2;
-        ctx.moveTo(q1.x, q1.y);
-        ctx.lineTo(q2.x, q2.y);
-        ctx.stroke();
+    update() {
+        if (!this.current && this.queue.length > 0) {
+            this.current = this.queue.shift();
+        }
+        if (!this.current) {
+            return;
+        }
+
+        this.current.angle += this.turnSpeed;
+        if (this.current.angle >= Math.PI / 2 - 0.0001) {
+            const { axis, layer, dir } = this.current;
+            for (const cubie of this.cubies) {
+                if (cubie.isInLayer(axis, layer)) {
+                    cubie.rotate(axis, dir * Math.PI / 2);
+                }
+            }
+            this.current = null;
+        }
+    }
+
+    #applyTurn(cubie, point) {
+        if (this.current && cubie.isInLayer(this.current.axis, this.current.layer)) {
+            return rotateAxis(point, this.current.axis, this.current.dir * this.current.angle);
+        }
+        return point;
     }
 
     draw(ctx, viewport) {
-        const rotated = this.points.map((p) => viewport.transform(p));
         const camera = viewport.getCameraPosition();
+        const faces = [];
 
-        for (const face of this.faces) {
-            const normal = viewport.transform(face.normal);
-
-            const faceCenter = scale3d(normal, this.size / 2);
-            const toCamera = subtract3d(camera, faceCenter);
-            if (dot3d(normal, toCamera) <= 0) {
-                continue;
+        for (const cubie of this.cubies) {
+            const transform = (p) => viewport.transform(this.#applyTurn(cubie, p));
+            for (const face of cubie.getFaces(transform)) {
+                const toCamera = subtract3d(camera, face.center);
+                if (dot3d(face.normal, toCamera) <= 0) {
+                    continue;
+                }
+                face.depth = magnitude3d(toCamera);
+                faces.push(face);
             }
+        }
 
-            const brightness = Math.max(0, dot3d(normal, this.light));
+        faces.sort((a, b) => b.depth - a.depth);
+
+        for (const face of faces) {
+            const brightness = Math.max(0, dot3d(face.normal, this.light));
             const shade = lerp(0.75, 1, brightness);
             const color = "rgb(" +
                 Math.round(face.color.r * shade) + "," +
                 Math.round(face.color.g * shade) + "," +
                 Math.round(face.color.b * shade) + ")";
 
-            const poly = new Polygon(
-                face.indices.map((i) => viewport.project(rotated[i]))
-            );
+            const poly = new Polygon(face.points.map((p) => viewport.project(p)));
             poly.draw(ctx, { fill: color, stroke: "#000", lineWidth: 2, join: "round" });
-
-            const [a, b, c, d] = face.indices.map((i) => rotated[i]);
-            for (let i = 1; i < 3; i++) {
-                const t = i / 3;
-                this.#drawLine(ctx, viewport, lerp3d(a, d, t), lerp3d(b, c, t));
-                this.#drawLine(ctx, viewport, lerp3d(a, b, t), lerp3d(d, c, t));
-            }
         }
     }
 }
