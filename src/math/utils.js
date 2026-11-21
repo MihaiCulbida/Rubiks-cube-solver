@@ -10,12 +10,20 @@ function dot3d(p1, p2) {
     return p1.x * p2.x + p1.y * p2.y + p1.z * p2.z;
 }
 
+function add3d(p1, p2) {
+    return new Point3D(p1.x + p2.x, p1.y + p2.y, p1.z + p2.z);
+}
+
 function subtract3d(p1, p2) {
     return new Point3D(p1.x - p2.x, p1.y - p2.y, p1.z - p2.z);
 }
 
 function scale3d(p, scaler) {
     return new Point3D(p.x * scaler, p.y * scaler, p.z * scaler);
+}
+
+function round3d(p) {
+    return new Point3D(Math.round(p.x), Math.round(p.y), Math.round(p.z));
 }
 
 function magnitude3d(p) {
@@ -45,4 +53,24 @@ function rotateY(p, angle) {
         p.y,
         -p.x * sin + p.z * cos
     );
+}
+
+function rotateZ(p, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return new Point3D(
+        p.x * cos - p.y * sin,
+        p.x * sin + p.y * cos,
+        p.z
+    );
+}
+
+function rotateAxis(p, axis, angle) {
+    if (axis == "x") {
+        return rotateX(p, angle);
+    }
+    if (axis == "y") {
+        return rotateY(p, angle);
+    }
+    return rotateZ(p, angle);
 }
