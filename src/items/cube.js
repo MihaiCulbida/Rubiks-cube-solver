@@ -47,6 +47,19 @@ class Cube {
         });
     }
 
+    scramble(count = 20) {
+        const faces = ["L", "R", "U", "D", "F", "B"];
+        let last = null;
+        for (let i = 0; i < count; i++) {
+            let face;
+            do {
+                face = faces[Math.floor(Math.random() * faces.length)];
+            } while (face == last);
+            last = face;
+            this.move(Math.random() < 0.5 ? face : face + "'");
+        }
+    }    
+
     update() {
         if (!this.current && this.queue.length > 0) {
             this.current = this.queue.shift();
@@ -55,7 +68,8 @@ class Cube {
             return;
         }
 
-        this.current.angle += this.turnSpeed;
+        const speed = this.queue.length > 0 ? this.turnSpeed * 3 : this.turnSpeed;
+        this.current.angle += speed;
         if (this.current.angle >= Math.PI / 2 - 0.0001) {
             const { axis, layer, dir } = this.current;
             for (const cubie of this.cubies) {
