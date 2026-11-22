@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's-cube-simulator</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <h1>Rubik's Cube Simulator</h1>
+        <div id="stage">
+        <canvas id="myCanvas"></canvas>
+        <div id="panel">
+            <button id="scrambleBtn" onclick="cube.scramble()">
+                <img src="img/scramble.png" alt="Scramble">
+            </button>
+            <div id="controls">
+                <div>
+                    <button data-move="L">L</button>
+                    <button data-move="L'">L'</button>
+                    <button data-move="R">R</button>
+                    <button data-move="R'">R'</button>
+                </div>
+                <div>
+                    <button data-move="U">U</button>
+                    <button data-move="U'">U'</button>
+                    <button data-move="D">D</button>
+                    <button data-move="D'">D'</button>
+                </div>
+                <div>
+                    <button data-move="F">F</button>
+                    <button data-move="F'">F'</button>
+                    <button data-move="B">B</button>
+                    <button data-move="B'">B'</button>
+                </div>
+                <div>
+                    <button data-move="M">M</button>
+                    <button data-move="M'">M'</button>
+                    <button data-move="E">E</button>
+                    <button data-move="E'">E'</button>
+                    <button data-move="S">S</button>
+                    <button data-move="S'">S'</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="src/viewport.js"></script>
+<script src="src/items/cube.js"></script>
+<script src="src/items/cubie.js"></script>
+<script src="src/math/utils.js"></script>
+<script src="src/primitives/point.js"></script>
+<script src="src/primitives/point3d.js"></script>
+<script src="src/primitives/polygon.js"></script>
+<script>
+
+    myCanvas.width = 600;
+    myCanvas.height = 600;
+
+    const ctx = myCanvas.getContext("2d");
+
+    const viewport = new Viewport(myCanvas);
+    const cube = new Cube();
+
+    for (const button of document.querySelectorAll("#controls button[data-move]")) {
+        button.addEventListener("click", () => cube.move(button.dataset.move));
+    }
+
+    animate();
+
+    function animate() {
+        viewport.reset();
+        cube.update();
+        cube.draw(ctx, viewport);
+        requestAnimationFrame(animate);
+    }
+</script>
+</body>
+</html>
