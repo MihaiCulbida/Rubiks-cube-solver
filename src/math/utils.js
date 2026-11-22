@@ -10,6 +10,14 @@ function dot3d(p1, p2) {
     return p1.x * p2.x + p1.y * p2.y + p1.z * p2.z;
 }
 
+function cross3d(p1, p2) {
+    return new Point3D(
+        p1.y * p2.z - p1.z * p2.y,
+        p1.z * p2.x - p1.x * p2.z,
+        p1.x * p2.y - p1.y * p2.x
+    );
+}
+
 function add3d(p1, p2) {
     return new Point3D(p1.x + p2.x, p1.y + p2.y, p1.z + p2.z);
 }
