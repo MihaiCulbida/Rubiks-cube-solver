@@ -6,7 +6,11 @@ class Viewport {
         this.center = new Point(canvas.width / 2, canvas.height / 2);
         this.cameraDistance = 800;
         this.focal = 800;
-        this.rotation = { x: -0.5, y: 0.7 };
+        this.basis = [
+            new Point3D(1, 0, 0),
+            new Point3D(0, 1, 0),
+            new Point3D(0, 0, 1)
+        ].map((p) => rotateX(rotateY(p, 0.7), -0.5));
 
         this.drag = {
             active: false
@@ -20,7 +24,11 @@ class Viewport {
     }
 
     transform(point) {
-        return rotateX(rotateY(point, this.rotation.y), this.rotation.x);
+        const [bx, by, bz] = this.basis;
+        return add3d(
+            add3d(scale3d(bx, point.x), scale3d(by, point.y)),
+            scale3d(bz, point.z)
+        );
     }
 
     getCameraPosition() {
@@ -52,10 +60,18 @@ class Viewport {
     #handleMouseMove(evt) {
         if (this.drag.active) {
             const sensitivity = 0.01;
-            this.rotation.y += evt.movementX * sensitivity;
-            this.rotation.x -= evt.movementY * sensitivity;
-            this.rotation.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, this.rotation.x));
+            const angleY = evt.movementX * sensitivity;
+            const angleX = -evt.movementY * sensitivity;
+            this.basis = this.basis.map((p) => rotateX(rotateY(p, angleY), angleX));
+            this.#orthonormalize();
         }
+    }
+
+    #orthonormalize() {
+        const x = normalize3d(this.basis[0]);
+        const z = normalize3d(cross3d(x, this.basis[1]));
+        const y = cross3d(z, x);
+        this.basis = [x, y, z];
     }
 
     #handleMouseUp(evt) {
