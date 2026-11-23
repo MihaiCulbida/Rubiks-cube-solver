@@ -18,7 +18,7 @@ class Cube {
 
         this.queue = [];
         this.current = null;
-        this.turnSpeed = Math.PI / 2 / 15;
+        this.turnSpeed = Math.PI / 2 / 30;
     }
 
     #generateCubies() {
@@ -58,7 +58,7 @@ class Cube {
             last = face;
             this.move(Math.random() < 0.5 ? face : face + "'");
         }
-    }    
+    }
 
     update() {
         if (!this.current && this.queue.length > 0) {
@@ -68,8 +68,7 @@ class Cube {
             return;
         }
 
-        const speed = this.queue.length > 0 ? this.turnSpeed * 3 : this.turnSpeed;
-        this.current.angle += speed;
+        this.current.angle += this.turnSpeed;
         if (this.current.angle >= Math.PI / 2 - 0.0001) {
             const { axis, layer, dir } = this.current;
             for (const cubie of this.cubies) {
