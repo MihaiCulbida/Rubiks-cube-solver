@@ -1,88 +1,193 @@
-body {
-    margin: 0;
-    background: #222;
-    color: white;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
+#editBtn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #eee;
+    cursor: pointer;
 }
 
-canvas {
-    background: #333;
-    cursor: grab;
+#editBtn:hover {
+    background: #fff;
+}
+
+#editBtn:active {
+    background: #bbb;
+}
+
+#editorModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+#editorBox {
+    position: relative;
+    padding: 48px 16px 16px;
+    background: #2b2b2b;
+    border-radius: 12px;
+}
+
+#editorBox canvas {
     display: block;
+    border-radius: 8px;
 }
 
-canvas:active {
-    cursor: grabbing;
-}
-
-#controls {
-    margin-top: 16px;
-    padding-bottom: 24px;
-}
-
-#controls div {
-    margin-bottom: 8px;
-}
-
-#controls button {
-    width: 38px;
-    height: 30px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
+#closeBtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     background: #eee;
-}
-
-#controls button:hover {
-    background: #3675ff;
-    color: white;
-}
-
-#controls button:active {
-    background: #1f66ff;
-}
-
-#stage {
-    width: 600px;
-    margin: 0 auto;
-    text-align: left;
-}
-
-#scrambleBtn {
-    width: 40px;
-    height: 40px;
-    margin-top: 8px;
-    border: none;
-    border-radius: 4px;
-    background: #eee;
+    font-size: 20px;
     cursor: pointer;
 }
 
-#scrambleBtn img {
+#closeBtn:hover {
+    background: #fff;
+}
+
+#editorView {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#editorView > button {
+    width: 48px;
+    height: 64px;
+    border: none;
+    border-radius: 8px;
+    background: #eee;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#editorView > button:hover:not(:disabled) {
+    background: #fff;
+}
+
+#editorView > button:active:not(:disabled) {
+    background: #bbb;
+}
+
+#editorView > button:disabled {
+    background: #555;
+    color: #888;
+    cursor: not-allowed;
+}
+
+#palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#palette button {
+    width: 44px;
+    height: 44px;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#palette button.selected {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px #888;
+}
+
+#editBtn img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
-}
-
-#panel {
-    display: flex;
-    align-items: flex-start;
-    margin-top: 8px;
-}
-
-#scrambleBtn {
-    flex-shrink: 0;
-    margin-top: 0;
 }
 
 #panel #controls {
-    flex: 1;
-    margin-top: 4px;
-    margin-right: 48px;
-    padding-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 0;
+}
+
+#controls #solveBtn {
+    width: auto;
+    height: 48px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 6px;
+    background: #3675ff;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#controls #solveBtn:hover {
+    background: #5a8dff;
+    color: #fff;
+}
+
+#controls #solveBtn:active {
+    background: #1f66ff;
+}
+
+#controls #movesBox {
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 0;
+}
+
+#movesBox button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #eee;
+    cursor: pointer;
+}
+
+#movesBox button:hover:not(:disabled) {
+    background: #fff;
+    color: inherit;
+}
+
+#movesBox button:active:not(:disabled) {
+    background: #bbb;
+}
+
+#movesBox button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#movesBox button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#moveCounter {
+    min-width: 64px;
+    font-size: 18px;
+    font-weight: bold;
     text-align: center;
 }
