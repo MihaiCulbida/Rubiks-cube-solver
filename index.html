@@ -3,9 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Rubik's-cube-solver</title>
+    <link rel="stylesheet" href="simulator/style.css"/>
+    <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-    
+    <h1>Rubik's Cube Solver</h1>
+    <div id="stage">
+        <canvas id="myCanvas"></canvas>
+        <div id="panel">
+            <button id="editBtn" onclick="openEditor()">
+                <img src="simulator/img/rubik.png" alt="Edit" id="editIcon">
+            </button>
+            <div id="controls">
+                <button id="solveBtn" onclick="solve()">Solve</button>
+                <div id="movesBox">
+                    <button id="prevMoveBtn">
+                        <img src="simulator/img/left-arrow.png" alt="Previous move">
+                    </button>
+                    <span id="moveCounter">0 / 0</span>
+                    <button id="nextMoveBtn">
+                        <img src="simulator/img/right-arrow.png" alt="Next move">
+                    </button>
+                </div>
+            </div>
+        </div>
+        <p id="solveMessage"></p>
+    </div>
+
+    <div id="editorModal">
+        <div id="editorBox">
+            <button id="closeBtn" onclick="closeEditor()">×</button>
+            <div id="editorView">
+                <button id="prevFaceBtn">◀</button>
+                <canvas id="editorCanvas" width="450" height="450"></canvas>
+                <button id="nextFaceBtn">▶</button>
+            </div>
+            <div id="palette">
+                <button data-color="W"></button>
+                <button data-color="Y"></button>
+                <button data-color="R"></button>
+                <button data-color="O"></button>
+                <button data-color="G"></button>
+                <button data-color="B"></button>
+            </div>
+        </div>
+    </div>
+
+<script src="simulator/src/viewport.js"></script>
+<script src="simulator/src/items/cube.js"></script>
+<script src="simulator/src/items/cubie.js"></script>
+<script src="simulator/src/math/utils.js"></script>
+<script src="simulator/src/primitives/point.js"></script>
+<script src="simulator/src/primitives/point3d.js"></script>
+<script src="simulator/src/primitives/polygon.js"></script>
+<script src="model/cubeState.js"></script>
+<script src="model/cubeError.js"></script>
+<script src="model/cubieCube.js"></script>
+<script src="solver/solver.js"></script>
+<script src="ui/solutionPlayer.js"></script>
+<script src="ui/colorCube.js"></script>
+<script src="ui/faceViewport.js"></script>
+<script src="ui/colorEditor.js"></script>
+<script>
+
+    myCanvas.width = 600;
+    myCanvas.height = 600;
+
+    const ctx = myCanvas.getContext("2d");
+
+    const viewport = new Viewport(myCanvas);
+    const cube = new ColorCube();
+    const editor = new ColorEditor(editorCanvas, palette, cube, prevFaceBtn, nextFaceBtn);
+    const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
+
+    editorModal.addEventListener("click", (evt) => {
+        if (evt.target == editorModal) {
+            closeEditor();
+        }
+    });
+
+    updateControls();
+    animate();
+
+    function animate() {
+        viewport.reset();
+        cube.update();
+        cube.draw(ctx, viewport);
+        if (editorModal.style.display == "flex") {
+            editor.display();
+        }
+        requestAnimationFrame(animate);
+    }
+
+    function openEditor() {
+        player.clear();
+        showMessage("", false);
+        updateControls();
+        editorModal.style.display = "flex";
+    }
+
+    function closeEditor() {
+        editorModal.style.display = "none";
+        updateControls();
+    }
+
+    function updateControls() {
+        solveBtn.style.display = cube.isComplete() && !player.isActive() ? "inline-block" : "none";
+        movesBox.style.display = player.isActive() ? "flex" : "none";
+    }
+
+    function showMessage(text, isError) {
+        solveMessage.textContent = text;
+        solveMessage.classList.toggle("error", isError);
+    }
+
+    function solve() {
+        if (cube.current || cube.queue.length > 0) {
+            return;
+        }
+        showMessage("Solving...", false);
+        setTimeout(runSolver, 30);
+    }
+
+    function runSolver() {
+        try {
+            const solution = Solver.solve(CubeState.fromCube(cube));
+            player.load(solution);
+            showMessage(
+                solution.length == 0
+                    ? "The cube is already solved."
+                    : "Solution found: " + solution.length + " moves.",
+                false
+            );
+        } catch (error) {
+            if (!(error instanceof CubeError)) {
+                throw error;
+            }
+            showMessage(error.message, true);
+        }
+        updateControls();
+    }
+</script>
 </body>
 </html>
