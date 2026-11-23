@@ -1,0 +1,69 @@
+class ColorEditor {
+    static colors = {
+        W: { r: 245, g: 245, b: 245 },
+        Y: { r: 255, g: 213, b: 0 },
+        R: { r: 183, g: 18, b: 52 },
+        O: { r: 255, g: 88, b: 0 },
+        G: { r: 0, g: 155, b: 72 },
+        B: { r: 0, g: 70, b: 173 }
+    };
+
+    constructor(canvas, palette, cube, prevButton, nextButton) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d");
+        this.palette = palette;
+        this.prevButton = prevButton;
+        this.nextButton = nextButton;
+
+        this.viewport = new FaceViewport(canvas);
+        this.cube = cube;
+
+        this.color = null;
+
+        this.#setupPalette();
+        this.#addEventListeners();
+        this.#updateButtons();
+        this.selectColor("W");
+    }
+
+    #setupPalette() {
+        for (const button of this.palette.querySelectorAll("button")) {
+            const c = ColorEditor.colors[button.dataset.color];
+            button.style.backgroundColor = "rgb(" + c.r + "," + c.g + "," + c.b + ")";
+            button.addEventListener("click", () => this.selectColor(button.dataset.color));
+        }
+    }
+
+    selectColor(letter) {
+        this.color = ColorEditor.colors[letter];
+        for (const button of this.palette.querySelectorAll("button")) {
+            button.classList.toggle("selected", button.dataset.color == letter);
+        }
+    }
+
+    #addEventListeners() {
+        this.canvas.addEventListener("click", (evt) => {
+            const point = new Point(evt.offsetX, evt.offsetY);
+            this.cube.paint(point, this.viewport, this.color);
+        });
+        this.prevButton.addEventListener("click", () => {
+            this.viewport.previous();
+            this.#updateButtons();
+        });
+        this.nextButton.addEventListener("click", () => {
+            this.viewport.next();
+            this.#updateButtons();
+        });
+    }
+
+    #updateButtons() {
+        this.prevButton.disabled = this.viewport.isFirst();
+        this.nextButton.disabled = this.viewport.isLast();
+    }
+
+    display() {
+        this.viewport.update();
+        this.viewport.reset();
+        this.cube.draw(this.ctx, this.viewport);
+    }
+}
