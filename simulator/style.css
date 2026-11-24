@@ -43,6 +43,7 @@ canvas:active {
 
 #controls button:active {
     background: #1f66ff;
+    color: white;
 }
 
 #stage {
