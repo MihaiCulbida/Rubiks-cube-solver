@@ -15,6 +15,7 @@
             <button id="editBtn" onclick="openEditor()">
                 <img src="simulator/img/rubik.png" alt="Edit" id="editIcon">
             </button>
+            <button id="clearBtn" onclick="clearCube()">Clear</button>
             <div id="controls">
                 <button id="solveBtn" onclick="solve()">Solve</button>
                 <div id="movesBox">
@@ -105,6 +106,13 @@
 
     function closeEditor() {
         editorModal.style.display = "none";
+        updateControls();
+    }
+    
+    function clearCube() {
+        cube.clear();
+        player.clear();
+        showMessage("", false);
         updateControls();
     }
 
