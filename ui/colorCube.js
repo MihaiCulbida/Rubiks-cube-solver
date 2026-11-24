@@ -3,6 +3,12 @@ class ColorCube extends Cube {
 
     constructor(cubieSize = 70) {
         super(cubieSize);
+        this.clear();
+    }
+    
+    clear() {
+        this.queue = [];
+        this.current = null;
         for (const cubie of this.cubies) {
             for (const face of cubie.faces) {
                 if (dot3d(cubie.grid, face.normal) == 1) {
