@@ -30,6 +30,7 @@
             </div>
         </div>
         <p id="solveMessage"></p>
+        <div id="spinner" hidden></div>
     </div>
 
     <div id="editorModal">
@@ -131,9 +132,11 @@
             return;
         }
         showMessage("Solving...", false);
-        setTimeout(runSolver, 30);
+        spinner.hidden = false;
+        solveBtn.disabled = true;
+        setTimeout(runSolver, 50);
     }
-
+    
     function runSolver() {
         try {
             const solution = Solver.solve(CubeState.fromCube(cube));
@@ -149,6 +152,9 @@
                 throw error;
             }
             showMessage(error.message, true);
+        } finally {
+            spinner.hidden = true;
+            solveBtn.disabled = false;
         }
         updateControls();
     }
