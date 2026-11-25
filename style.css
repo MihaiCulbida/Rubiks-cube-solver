@@ -213,3 +213,21 @@
     background: #1f66ff;
     color: white;
 }
+
+#spinner {
+    width: 28px;
+    height: 28px;
+    margin: 8px auto;
+    border: 3px solid rgba(0, 0, 0, 0.15);
+    border-top-color: #333;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+#spinner[hidden] {
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
