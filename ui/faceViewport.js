@@ -45,6 +45,13 @@ class FaceViewport {
         this.progress = 0;
     }
 
+    jump(index) {
+        this.show(index);
+        this.angleX = this.targetX;
+        this.angleY = this.targetY;
+        this.progress = 1;
+    }
+
     isFirst() {
         return this.index == 0;
     }

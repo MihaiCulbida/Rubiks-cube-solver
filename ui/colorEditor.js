@@ -41,6 +41,12 @@ class ColorEditor {
         }
     }
 
+    restart() {
+        this.viewport.jump(0);
+        this.#updateButtons();
+        this.selectColor("W");
+    }
+
     #addEventListeners() {
         this.canvas.addEventListener("click", (evt) => {
             const point = new Point(evt.offsetX, evt.offsetY);
