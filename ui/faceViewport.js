@@ -28,6 +28,8 @@ class FaceViewport {
 
         this.duration = 50;
         this.progress = 1;
+        this.staged = false;
+        this.yFirst = true;
     }
 
     static #wrap(angle) {
@@ -36,12 +38,16 @@ class FaceViewport {
 
     show(index) {
         const last = FaceViewport.faces.length - 1;
+        const forward = index > this.index;
         this.index = Math.max(0, Math.min(last, index));
         const face = FaceViewport.faces[this.index];
         this.startX = this.angleX;
         this.startY = this.angleY;
         this.targetX = this.angleX + FaceViewport.#wrap(face.ax - this.angleX);
         this.targetY = this.angleY + FaceViewport.#wrap(face.ay - this.angleY);
+        this.staged = Math.abs(this.targetX - this.startX) > 0.001 &&
+            Math.abs(this.targetY - this.startY) > 0.001;
+        this.yFirst = forward;
         this.progress = 0;
     }
 
@@ -73,9 +79,17 @@ class FaceViewport {
             return;
         }
         this.progress = Math.min(1, this.progress + 1 / this.duration);
-        const t = this.progress * this.progress * (3 - 2 * this.progress);
-        this.angleX = lerp(this.startX, this.targetX, t);
-        this.angleY = lerp(this.startY, this.targetY, t);
+        const ease = (t) => t * t * (3 - 2 * t);
+        let tx = ease(this.progress);
+        let ty = tx;
+        if (this.staged) {
+            const first = ease(Math.min(1, this.progress * 2));
+            const second = ease(Math.max(0, this.progress * 2 - 1));
+            tx = this.yFirst ? second : first;
+            ty = this.yFirst ? first : second;
+        }
+        this.angleX = lerp(this.startX, this.targetX, tx);
+        this.angleY = lerp(this.startY, this.targetY, ty);
     }
 
     reset() {
