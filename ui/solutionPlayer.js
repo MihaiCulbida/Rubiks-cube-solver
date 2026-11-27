@@ -16,6 +16,13 @@ class SolutionPlayer {
         return this.moves !== null;
     }
 
+    getCurrentMove() {
+        if (!this.isActive()) {
+            return "";
+        }
+        return this.moves[this.index];
+    }
+
     load(moves) {
         this.moves = moves;
         this.index = 0;
