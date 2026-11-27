@@ -27,7 +27,7 @@ class ColorEditor {
     }
 
     #setupPalette() {
-        for (const button of this.palette.querySelectorAll("button")) {
+        for (const button of this.palette.querySelectorAll("button[data-color]")) {
             const c = ColorEditor.colors[button.dataset.color];
             button.style.backgroundColor = "rgb(" + c.r + "," + c.g + "," + c.b + ")";
             button.addEventListener("click", () => this.selectColor(button.dataset.color));
@@ -36,7 +36,7 @@ class ColorEditor {
 
     selectColor(letter) {
         this.color = ColorEditor.colors[letter];
-        for (const button of this.palette.querySelectorAll("button")) {
+        for (const button of this.palette.querySelectorAll("button[data-color]")) {
             button.classList.toggle("selected", button.dataset.color == letter);
         }
     }
