@@ -92,10 +92,25 @@
         viewport.reset();
         cube.update();
         cube.draw(ctx, viewport);
+        drawMove();
         if (editorModal.style.display == "flex") {
             editor.display();
         }
         requestAnimationFrame(animate);
+    }
+
+    function drawMove() {
+        const text = player.getCurrentMove();
+        if (!text) {
+            return;
+        }
+        ctx.save();
+        ctx.font = "bold 30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fff";
+        ctx.fillText(text, myCanvas.width / 2, myCanvas.height - 60);
+        ctx.restore();
     }
 
     function openEditor() {
