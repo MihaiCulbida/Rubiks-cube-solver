@@ -48,7 +48,20 @@
                 <button data-color="O"></button>
                 <button data-color="G"></button>
                 <button data-color="B"></button>
-                <button id="cameraBtn"></button>
+                <button id="cameraBtn">
+                    <img src="simulator/img/camera.png" alt="Camera">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cameraModal">
+        <div id="cameraBox">
+            <canvas id="cameraCanvas" width="450" height="450"></canvas>
+            <video id="cameraVideo" playsinline muted></video>
+            <div id="cameraActions">
+                <button id="captureBtn">Capture</button>
+                <button id="cameraCloseBtn">Cancel</button>
             </div>
         </div>
     </div>
@@ -68,6 +81,7 @@
 <script src="ui/colorCube.js"></script>
 <script src="ui/faceViewport.js"></script>
 <script src="ui/colorEditor.js"></script>
+<script src="ui/cameraScanner.js"></script>
 <script>
 
     myCanvas.width = 600;
@@ -78,6 +92,8 @@
     const viewport = new Viewport(myCanvas);
     const cube = new ColorCube();
     const editor = new ColorEditor(editorCanvas, palette, cube, prevFaceBtn, nextFaceBtn);
+    const scanner = new CameraScanner(cameraModal, cameraCanvas, cameraVideo, captureBtn, cameraCloseBtn, (letters) => editor.applyScan(letters));
+    cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
     editorModal.addEventListener("click", (evt) => {
@@ -96,6 +112,9 @@
         drawMove();
         if (editorModal.style.display == "flex") {
             editor.display();
+        }
+        if (scanner.isOpen()) {
+            scanner.update();
         }
         requestAnimationFrame(animate);
     }
