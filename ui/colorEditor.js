@@ -47,6 +47,21 @@ class ColorEditor {
         this.selectColor("W");
     }
 
+    applyScan(letters) {
+        if (this.viewport.progress < 1) {
+            return;
+        }
+        const size = this.cube.cubieSize;
+        const cell = this.viewport.project(new Point3D(size, 0, size * 1.5)).x - this.viewport.center.x;
+        for (let i = 0; i < 9; i++) {
+            const point = new Point(
+                this.viewport.center.x + (i % 3 - 1) * cell,
+                this.viewport.center.y + (Math.floor(i / 3) - 1) * cell
+            );
+            this.cube.paint(point, this.viewport, ColorEditor.colors[letters[i]]);
+        }
+    }
+
     #addEventListeners() {
         this.canvas.addEventListener("click", (evt) => {
             const point = new Point(evt.offsetX, evt.offsetY);
