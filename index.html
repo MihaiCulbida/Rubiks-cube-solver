@@ -89,6 +89,24 @@
 
     const ctx = myCanvas.getContext("2d");
 
+    function forwardTouch(type) {
+        return (evt) => {
+            const t = evt.changedTouches[0];
+            myCanvas.dispatchEvent(new MouseEvent(type, {
+                clientX: t.clientX,
+                clientY: t.clientY,
+                bubbles: true,
+                button: 0
+            }));
+            evt.preventDefault();
+        };
+    }
+
+    myCanvas.addEventListener("touchstart", forwardTouch("mousedown"), { passive: false });
+    myCanvas.addEventListener("touchmove", forwardTouch("mousemove"), { passive: false });
+    myCanvas.addEventListener("touchend", forwardTouch("mouseup"), { passive: false });
+    myCanvas.addEventListener("touchcancel", forwardTouch("mouseup"), { passive: false });
+
     const viewport = new Viewport(myCanvas);
     const cube = new ColorCube();
     const editor = new ColorEditor(editorCanvas, palette, cube, prevFaceBtn, nextFaceBtn);
