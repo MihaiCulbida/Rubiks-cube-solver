@@ -87,3 +87,7 @@ canvas:active {
     padding-bottom: 24px;
     text-align: center;
 }
+
+#myCanvas {
+    touch-action: none;
+}
