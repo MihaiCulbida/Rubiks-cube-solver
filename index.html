@@ -67,7 +67,6 @@
     </div>
 
 <script src="simulator/src/viewport.js"></script>
-<script src="simulator/src/touch.js"></script>
 <script src="simulator/src/items/cube.js"></script>
 <script src="simulator/src/items/cubie.js"></script>
 <script src="simulator/src/math/utils.js"></script>
@@ -89,8 +88,7 @@
     myCanvas.height = 600;
 
     const ctx = myCanvas.getContext("2d");
-    enableTouch(myCanvas);
-    
+
     const viewport = new Viewport(myCanvas);
     const cube = new ColorCube();
     const editor = new ColorEditor(editorCanvas, palette, cube, prevFaceBtn, nextFaceBtn);

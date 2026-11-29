@@ -45,26 +45,33 @@ class Viewport {
 
     #addEventListeners() {
         this.canvas.addEventListener("wheel", this.#handleMouseWheel.bind(this), { passive: false });
-        this.canvas.addEventListener("mousedown", this.#handleMouseDown.bind(this));
-        this.canvas.addEventListener("mousemove", this.#handleMouseMove.bind(this));
-        this.canvas.addEventListener("mouseup", this.#handleMouseUp.bind(this));
-        this.canvas.addEventListener("mouseleave", this.#handleMouseUp.bind(this));
+        this.canvas.addEventListener("pointerdown", this.#handleMouseDown.bind(this));
+        this.canvas.addEventListener("pointermove", this.#handleMouseMove.bind(this));
+        this.canvas.addEventListener("pointerup", this.#handleMouseUp.bind(this));
+        this.canvas.addEventListener("pointercancel", this.#handleMouseUp.bind(this));
     }
 
     #handleMouseDown(evt) {
-        if (evt.button == 0) {
-            this.drag.active = true;
+        if (evt.pointerType == "mouse" && evt.button != 0) {
+            return;
         }
+        this.drag.active = true;
+        this.drag.x = evt.clientX;
+        this.drag.y = evt.clientY;
+        this.canvas.setPointerCapture(evt.pointerId);
     }
 
     #handleMouseMove(evt) {
-        if (this.drag.active) {
-            const sensitivity = 0.01;
-            const angleY = evt.movementX * sensitivity;
-            const angleX = -evt.movementY * sensitivity;
-            this.basis = this.basis.map((p) => rotateX(rotateY(p, angleY), angleX));
-            this.#orthonormalize();
+        if (!this.drag.active) {
+            return;
         }
+        const sensitivity = 0.01;
+        const angleY = (evt.clientX - this.drag.x) * sensitivity;
+        const angleX = -(evt.clientY - this.drag.y) * sensitivity;
+        this.drag.x = evt.clientX;
+        this.drag.y = evt.clientY;
+        this.basis = this.basis.map((p) => rotateX(rotateY(p, angleY), angleX));
+        this.#orthonormalize();
     }
 
     #orthonormalize() {

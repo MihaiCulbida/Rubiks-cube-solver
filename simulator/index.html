@@ -46,7 +46,6 @@
     </div>
 
 <script src="src/viewport.js"></script>
-<script src="src/touch.js"></script>
 <script src="src/items/cube.js"></script>
 <script src="src/items/cubie.js"></script>
 <script src="src/math/utils.js"></script>
@@ -59,8 +58,7 @@
     myCanvas.height = 600;
 
     const ctx = myCanvas.getContext("2d");
-    enableTouch(myCanvas);
-
+    
     const viewport = new Viewport(myCanvas);
     const cube = new Cube();
 
