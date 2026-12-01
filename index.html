@@ -152,6 +152,12 @@
         });
     }
 
+    window.addEventListener("pagehide", () => {
+        if (dirty && isIdle()) {
+            saveState();
+        }
+    });
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
