@@ -82,6 +82,7 @@
 <script src="ui/faceViewport.js"></script>
 <script src="ui/colorEditor.js"></script>
 <script src="ui/cameraScanner.js"></script>
+<script src="ui/appStorage.js"></script>
 <script>
 
     myCanvas.width = 600;
@@ -96,6 +97,21 @@
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
+    const saved = AppStorage.load() || {};
+    let dirty = false;
+
+    function markDirty() {
+        dirty = true;
+    }
+
+    function isIdle() {
+        return !cube.current && cube.queue.length == 0;
+    }
+
+    function saveState() {
+        AppStorage.save({});
+    }
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
@@ -108,6 +124,10 @@
     function animate() {
         viewport.reset();
         cube.update();
+        if (dirty && isIdle()) {
+            dirty = false;
+            saveState();
+        }
         cube.draw(ctx, viewport);
         drawMove();
         if (editorModal.style.display == "flex") {
