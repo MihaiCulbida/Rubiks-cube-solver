@@ -93,11 +93,15 @@
     const viewport = new Viewport(myCanvas);
     const cube = new ColorCube();
     const editor = new ColorEditor(editorCanvas, palette, cube, prevFaceBtn, nextFaceBtn);
-    const scanner = new CameraScanner(cameraModal, cameraCanvas, cameraVideo, captureBtn, cameraCloseBtn, (letters) => editor.applyScan(letters));
+    const scanner = new CameraScanner(cameraModal, cameraCanvas, cameraVideo, captureBtn, cameraCloseBtn, (letters) => { editor.applyScan(letters); markDirty(); });
+    editorCanvas.addEventListener("click", markDirty);
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
     const saved = AppStorage.load() || {};
+    if (saved.cube) {
+        cube.restore(saved.cube);
+    }
     let dirty = false;
 
     function markDirty() {
@@ -109,7 +113,9 @@
     }
 
     function saveState() {
-        AppStorage.save({});
+        AppStorage.save({
+            cube: cube.serialize()
+        });
     }
 
     editorModal.addEventListener("click", (evt) => {

@@ -68,4 +68,50 @@ class ColorCube extends Cube {
         }
         return inside;
     }
+
+    static letterOf(color) {
+        for (const letter of Object.keys(ColorEditor.colors)) {
+            const c = ColorEditor.colors[letter];
+            if (c.r == color.r && c.g == color.g && c.b == color.b) {
+                return letter;
+            }
+        }
+        return null;
+    }
+
+    serialize() {
+        const stickers = {};
+        for (const cubie of this.cubies) {
+            for (const face of cubie.faces) {
+                if (dot3d(cubie.grid, face.normal) != 1) {
+                    continue;
+                }
+                const key = [
+                    cubie.grid.x, cubie.grid.y, cubie.grid.z,
+                    face.normal.x, face.normal.y, face.normal.z
+                ].join(",");
+                stickers[key] = ColorCube.letterOf(face.color) || "?";
+            }
+        }
+        return stickers;
+    }
+
+    restore(stickers) {
+        this.cubies = new Cube(this.cubieSize).cubies;
+        this.queue = [];
+        this.current = null;
+        for (const cubie of this.cubies) {
+            for (const face of cubie.faces) {
+                if (dot3d(cubie.grid, face.normal) != 1) {
+                    continue;
+                }
+                const key = [
+                    cubie.grid.x, cubie.grid.y, cubie.grid.z,
+                    face.normal.x, face.normal.y, face.normal.z
+                ].join(",");
+                const letter = stickers[key];
+                face.color = ColorEditor.colors[letter] || ColorCube.gray;
+            }
+        }
+    }
 }
