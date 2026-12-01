@@ -35,6 +35,7 @@ class ColorEditor {
     }
 
     selectColor(letter) {
+        this.letter = letter;
         this.color = ColorEditor.colors[letter];
         for (const button of this.palette.querySelectorAll("button[data-color]")) {
             button.classList.toggle("selected", button.dataset.color == letter);
@@ -45,6 +46,16 @@ class ColorEditor {
         this.viewport.jump(0);
         this.#updateButtons();
         this.selectColor("W");
+    }
+
+    getState() {
+        return { face: this.viewport.index, color: this.letter };
+    }
+
+    setState(state) {
+        this.viewport.jump(state.face);
+        this.#updateButtons();
+        this.selectColor(state.color);
     }
 
     applyScan(letters) {
