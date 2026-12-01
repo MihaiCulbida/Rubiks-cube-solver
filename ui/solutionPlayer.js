@@ -16,6 +16,16 @@ class SolutionPlayer {
         return this.moves !== null;
     }
 
+    serialize() {
+        return this.moves ? { moves: this.moves, index: this.index } : null;
+    }
+
+    restore(data) {
+        this.moves = data.moves;
+        this.index = data.index;
+        this.#updateButtons();
+    }
+
     getCurrentMove() {
         if (!this.isActive()) {
             return "";

@@ -98,9 +98,17 @@
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
+    prevMoveBtn.addEventListener("click", markDirty);
+    nextMoveBtn.addEventListener("click", markDirty);
     const saved = AppStorage.load() || {};
     if (saved.cube) {
         cube.restore(saved.cube);
+    }
+    if (saved.solution) {
+        player.restore(saved.solution);
+    }
+    if (saved.message) {
+        showMessage(saved.message.text, saved.message.error);
     }
     let dirty = false;
 
@@ -114,7 +122,12 @@
 
     function saveState() {
         AppStorage.save({
-            cube: cube.serialize()
+            cube: cube.serialize(),
+            solution: player.serialize(),
+            message: {
+                text: solveMessage.textContent,
+                error: solveMessage.classList.contains("error")
+            }
         });
     }
 
