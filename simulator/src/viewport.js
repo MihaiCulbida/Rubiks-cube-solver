@@ -23,6 +23,19 @@ class Viewport {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     }
 
+    getState() {
+        return {
+            basis: this.basis.map((p) => [p.x, p.y, p.z]),
+            zoom: this.zoom
+        };
+    }
+
+    setState(state) {
+        this.basis = state.basis.map((p) => new Point3D(p[0], p[1], p[2]));
+        this.zoom = Math.max(0.5, Math.min(3, state.zoom));
+        this.#orthonormalize();
+    }
+
     transform(point) {
         const [bx, by, bz] = this.basis;
         return add3d(

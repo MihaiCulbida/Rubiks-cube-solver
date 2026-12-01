@@ -103,6 +103,10 @@
     prevFaceBtn.addEventListener("click", markDirty);
     nextFaceBtn.addEventListener("click", markDirty);
     palette.addEventListener("click", markDirty);
+
+    myCanvas.addEventListener("pointerup", markDirty);
+    myCanvas.addEventListener("pointercancel", markDirty);
+    myCanvas.addEventListener("wheel", markDirty, { passive: true });
     const saved = AppStorage.load() || {};
     if (saved.cube) {
         cube.restore(saved.cube);
@@ -118,6 +122,9 @@
         if (saved.editor.open) {
             editorModal.style.display = "flex";
         }
+    }
+    if (saved.view) {
+        viewport.setState(saved.view);
     }
     let dirty = false;
 
@@ -140,7 +147,8 @@
             editor: {
                 ...editor.getState(),
                 open: editorModal.style.display == "flex"
-            }
+            },
+            view: viewport.getState(),
         });
     }
 
