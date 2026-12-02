@@ -71,6 +71,7 @@
     function animate() {
         viewport.reset();
         cube.update();
+        scrambleBtn.disabled = !!cube.current || cube.queue.length > 0;
         cube.draw(ctx, viewport);
         requestAnimationFrame(animate);
     }
