@@ -128,7 +128,7 @@
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
-    const settings = { auto: false, interval: 5 };
+    const settings = { auto: false, interval: 5, frames: 30 };
     let nextStepAt = 0;
 
     prevMoveBtn.addEventListener("click", markDirty);
@@ -191,6 +191,13 @@
         }
     }
 
+    function applySettings() {
+        cube.turnSpeed = Math.PI / 2 / settings.frames;
+        autoToggle.checked = settings.auto;
+        autoInterval.value = settings.interval;
+        turnSpeed.value = String(settings.frames);
+    }
+
     function saveState() {
         AppStorage.save({
             cube: cube.serialize(),
@@ -238,12 +245,19 @@
         markDirty();
     });
 
+    turnSpeed.addEventListener("change", () => {
+        settings.frames = parseInt(turnSpeed.value);
+        applySettings();
+        markDirty();
+    });
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
         }
     });
 
+    applySettings();
     updateControls();
     animate();
 
