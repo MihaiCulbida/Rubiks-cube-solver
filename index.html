@@ -130,6 +130,7 @@
 
     const settings = { auto: false, interval: 5, frames: 30, showMove: true };
     let nextStepAt = 0;
+    let dirty = false;
 
     prevMoveBtn.addEventListener("click", markDirty);
     nextMoveBtn.addEventListener("click", markDirty);
@@ -159,8 +160,9 @@
     if (saved.view) {
         viewport.setState(saved.view);
     }
-    let dirty = false;
-
+    if (saved.settings) {
+        Object.assign(settings, saved.settings);
+    }
     function markDirty() {
         dirty = true;
     }
@@ -212,6 +214,7 @@
                 open: editorModal.style.display == "flex"
             },
             view: viewport.getState(),
+            settings: { ...settings },
         });
     }
 

@@ -67,6 +67,18 @@ class AppStorage {
             clean.message = { text: m.text, error: m.error === true };
         }
 
+        const st = data.settings;
+        if (st && typeof st.auto == "boolean" && isNumber(st.interval)
+            && st.interval >= 1 && st.interval <= 30
+            && [15, 30, 60].includes(st.frames) && typeof st.showMove == "boolean") {
+            clean.settings = {
+                auto: st.auto,
+                interval: st.interval,
+                frames: st.frames,
+                showMove: st.showMove
+            };
+        }
+
         return clean;
     }
 }
