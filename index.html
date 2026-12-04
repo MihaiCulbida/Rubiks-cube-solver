@@ -188,6 +188,18 @@
         }
     });
 
+    settingsBtn.addEventListener("click", () => {
+        settingsModal.style.display = "flex";
+    });
+    settingsCloseBtn.addEventListener("click", () => {
+        settingsModal.style.display = "none";
+    });
+    settingsModal.addEventListener("click", (evt) => {
+        if (evt.target == settingsModal) {
+            settingsModal.style.display = "none";
+        }
+    });
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
