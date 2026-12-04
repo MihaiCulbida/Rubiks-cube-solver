@@ -351,3 +351,67 @@
 #cameraActions #captureBtn:hover {
     background: #5a8dff;
 }
+
+#settingsModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+}
+
+#settingsBox {
+    position: relative;
+    width: 320px;
+    max-width: 90vw;
+    padding: 24px 20px 20px;
+    background: #2b2b2b;
+    border-radius: 12px;
+}
+
+#settingsBox h2 {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+#settingsCloseBtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: #eee;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#settingsCloseBtn:hover {
+    background: #fff;
+}
+
+.settingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.settingRow input[type="number"],
+.settingRow select {
+    width: 90px;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #eee;
+    font-size: 16px;
+}
+
+.settingRow input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+}
