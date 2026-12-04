@@ -128,6 +128,9 @@
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
+    const settings = { auto: false, interval: 5 };
+    let nextStepAt = 0;
+
     prevMoveBtn.addEventListener("click", markDirty);
     nextMoveBtn.addEventListener("click", markDirty);
     prevFaceBtn.addEventListener("click", markDirty);
@@ -166,6 +169,28 @@
         return !cube.current && cube.queue.length == 0;
     }
 
+    function updateAuto() {
+        const busy = !isIdle()
+            || !player.isActive()
+            || player.getCurrentMove() == ""
+            || editorModal.style.display == "flex"
+            || scanner.isOpen();
+        if (!settings.auto || busy) {
+            nextStepAt = 0;
+            return;
+        }
+        const now = performance.now();
+        if (!nextStepAt) {
+            nextStepAt = now + settings.interval * 1000;
+            return;
+        }
+        if (now >= nextStepAt) {
+            nextStepAt = 0;
+            player.next();
+            markDirty();
+        }
+    }
+
     function saveState() {
         AppStorage.save({
             cube: cube.serialize(),
@@ -200,6 +225,19 @@
         }
     });
 
+    autoToggle.addEventListener("change", () => {
+        settings.auto = autoToggle.checked;
+        nextStepAt = 0;
+        markDirty();
+    });
+    autoInterval.addEventListener("change", () => {
+        const value = parseFloat(autoInterval.value);
+        settings.interval = Math.max(1, Math.min(30, isNaN(value) ? 5 : value));
+        autoInterval.value = settings.interval;
+        nextStepAt = 0;
+        markDirty();
+    });
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
@@ -212,6 +250,7 @@
     function animate() {
         viewport.reset();
         cube.update();
+        updateAuto();
         if (dirty && isIdle()) {
             dirty = false;
             saveState();
