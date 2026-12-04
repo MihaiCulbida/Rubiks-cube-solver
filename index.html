@@ -128,7 +128,7 @@
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
-    const settings = { auto: false, interval: 5, frames: 30 };
+    const settings = { auto: false, interval: 5, frames: 30, showMove: true };
     let nextStepAt = 0;
 
     prevMoveBtn.addEventListener("click", markDirty);
@@ -196,6 +196,7 @@
         autoToggle.checked = settings.auto;
         autoInterval.value = settings.interval;
         turnSpeed.value = String(settings.frames);
+        showMove.checked = settings.showMove;
     }
 
     function saveState() {
@@ -251,6 +252,11 @@
         markDirty();
     });
 
+    showMove.addEventListener("change", () => {
+        settings.showMove = showMove.checked;
+        markDirty();
+    });
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
@@ -282,7 +288,7 @@
 
     function drawMove() {
         const text = player.getCurrentMove();
-        if (!text) {
+        if (!text || !settings.showMove) {
             return;
         }
         ctx.save();
