@@ -338,13 +338,20 @@
         markDirty();
     });
 
+    function openPage(page) {
+        page.style.display = "block";
+        page.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closePage(page) {
+        page.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
     for (const [link, page] of pages) {
-        link.addEventListener("click", () => {
-            page.style.display = "block";
-        });
-        page.querySelector(".pageBack").addEventListener("click", () => {
-            page.style.display = "none";
-        });
+        link.addEventListener("click", () => openPage(page));
+        page.querySelector(".pageBack").addEventListener("click", () => closePage(page));
     }
 
     editorModal.addEventListener("click", (evt) => {
