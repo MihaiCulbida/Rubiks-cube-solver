@@ -453,6 +453,11 @@
     z-index: 40;
     overflow-y: auto;
     background: #0b0b0d;
+    scrollbar-width: none;
+}
+
+.page::-webkit-scrollbar {
+    display: none;
 }
 
 .pageBack {
@@ -460,6 +465,7 @@
     top: 16px;
     left: 16px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 8px;
     width: auto;
@@ -469,13 +475,24 @@
     background: none;
     color: #888;
     font-size: 18px;
+    line-height: 1;
     cursor: pointer;
+    transition: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pageBack span {
+    display: block;
+    line-height: 1;
 }
 
 .pageBack img {
     display: block;
-    width: 20px;
-    height: 20px;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
     object-fit: contain;
     filter: invert(0.5);
 }
