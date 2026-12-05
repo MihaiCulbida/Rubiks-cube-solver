@@ -415,3 +415,33 @@
     width: 22px;
     height: 22px;
 }
+
+#footer {
+    position: fixed;
+    left: 16px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #888;
+}
+
+#footer a,
+#footer button {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#footer a:hover,
+#footer button:hover {
+    background: none;
+    color: #fff;
+}
