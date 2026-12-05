@@ -128,6 +128,35 @@
         button.addEventListener("click", () => cube.move(button.dataset.move));
     }
 
+    const pages = [[aboutLink, aboutPage], [privacyLink, privacyPage]];
+
+    function openPage(page) {
+        page.style.display = "block";
+        page.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closePage(page) {
+        page.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    for (const [link, page] of pages) {
+        link.addEventListener("click", () => openPage(page));
+        page.querySelector(".pageBack").addEventListener("click", () => closePage(page));
+    }
+
+    document.addEventListener("keydown", (evt) => {
+        if (evt.key != "Escape") {
+            return;
+        }
+        for (const [, page] of pages) {
+            if (page.style.display == "block") {
+                closePage(page);
+            }
+        }
+    });
+
     animate();
 
     function animate() {
