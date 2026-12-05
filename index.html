@@ -354,6 +354,17 @@
         page.querySelector(".pageBack").addEventListener("click", () => closePage(page));
     }
 
+    document.addEventListener("keydown", (evt) => {
+        if (evt.key != "Escape") {
+            return;
+        }
+        for (const [, page] of pages) {
+            if (page.style.display == "block") {
+                closePage(page);
+            }
+        }
+    });
+
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
             closeEditor();
