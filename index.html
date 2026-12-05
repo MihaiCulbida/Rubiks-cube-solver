@@ -107,7 +107,10 @@
     </footer>
 
     <div id="aboutPage" class="page">
-        <button class="pageBack">← Back</button>
+        <button class="pageBack">
+            <img src="simulator/img/left-arrow.png" alt="">
+            <span>Back</span>
+        </button>
         <div class="pageContent">
             <h1>About</h1>
             <section class="pageSection">
@@ -123,11 +126,28 @@
                     <li>Follow the move shown under the cube and press the arrows to play it.</li>
                 </ol>
             </section>
+            <section class="pageSection">
+                <h2>Notation</h2>
+                <ul>
+                    <li>U, D, L, R, F, B turn the Up, Down, Left, Right, Front or Back face 90° clockwise.</li>
+                    <li>A prime (R') means counterclockwise.</li>
+                    <li>A 2 (R2) means a half turn.</li>
+                    <li>M, E, S are the middle slices between L/R, U/D and F/B.</li>
+                </ul>
+            </section>
+            <section class="pageSection">
+                <h2>How it solves</h2>
+                <p>The solver uses a two-phase algorithm. The first phase brings the cube into a reduced state, and the second phase finishes the solve using only a limited set of moves.</p>
+            </section>
+            <section class="pageSection">
+                <h2>Simulator</h2>
+                <p>Use the Simulator link in the footer to practice moves freely on a cube, with scramble and all slice moves.</p>
+            </section>
         </div>
     </div>
 
-<script src="simulator/src/viewport.js"></script>
-<script src="simulator/src/items/cube.js"></script>
+    <script src="simulator/src/viewport.js"></script>
+    <script src="simulator/src/items/cube.js"></script>
 <script src="simulator/src/items/cubie.js"></script>
 <script src="simulator/src/math/utils.js"></script>
 <script src="simulator/src/primitives/point.js"></script>
