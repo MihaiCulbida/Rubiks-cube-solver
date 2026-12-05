@@ -146,8 +146,34 @@
         </div>
     </div>
 
-    <script src="simulator/src/viewport.js"></script>
-    <script src="simulator/src/items/cube.js"></script>
+    <div id="privacyPage" class="page">
+        <button class="pageBack">
+            <img src="simulator/img/left-arrow.png">
+            <span>Back</span>
+        </button>
+        <div class="pageContent">
+            <h1>Privacy Policy</h1>
+            <section class="pageSection">
+                <h2>What we collect</h2>
+                <p>Rubik's Cube Solver doesn't collect any data. The app runs entirely in your browser. No server, no accounts.</p>
+            </section>
+            <section class="pageSection">
+                <h2>Local storage</h2>
+                <p>We use your browser's local storage to save the cube colors, the solution and the step you stopped at, the editor state, the cube view and your settings. This data never leaves your device.</p>
+            </section>
+            <section class="pageSection">
+                <h2>Camera</h2>
+                <p>The camera is used only to read colors while the scanner is open. Images are processed on your device, never saved and never uploaded.</p>
+            </section>
+            <section class="pageSection">
+                <h2>Your control</h2>
+                <p>The Clear button resets the cube colors. Clearing the site data in your browser removes everything the app has saved.</p>
+            </section>
+        </div>
+    </div>
+
+<script src="simulator/src/viewport.js"></script>
+<script src="simulator/src/items/cube.js"></script>
 <script src="simulator/src/items/cubie.js"></script>
 <script src="simulator/src/math/utils.js"></script>
 <script src="simulator/src/primitives/point.js"></script>
