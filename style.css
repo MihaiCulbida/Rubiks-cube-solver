@@ -459,6 +459,9 @@
     position: absolute;
     top: 16px;
     left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     width: auto;
     height: auto;
     padding: 8px;
@@ -469,9 +472,21 @@
     cursor: pointer;
 }
 
+.pageBack img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: invert(0.5);
+}
+
 .pageBack:hover {
     background: none;
     color: #fff;
+}
+
+.pageBack:hover img {
+    filter: invert(1);
 }
 
 .pageContent {

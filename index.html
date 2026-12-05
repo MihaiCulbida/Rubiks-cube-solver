@@ -108,7 +108,7 @@
 
     <div id="aboutPage" class="page">
         <button class="pageBack">
-            <img src="simulator/img/left-arrow.png" alt="">
+            <img src="simulator/img/back.png" alt="">
             <span>Back</span>
         </button>
         <div class="pageContent">
@@ -148,7 +148,7 @@
 
     <div id="privacyPage" class="page">
         <button class="pageBack">
-            <img src="simulator/img/left-arrow.png">
+            <img src="simulator/img/back.png">
             <span>Back</span>
         </button>
         <div class="pageContent">
@@ -204,6 +204,8 @@
     cameraBtn.addEventListener("click", () => scanner.open());
     const player = new SolutionPlayer(cube, prevMoveBtn, nextMoveBtn, moveCounter);
 
+
+    const pages = [[aboutLink, aboutPage], [privacyLink, privacyPage]];
     const settings = { auto: false, interval: 5, frames: 30, showMove: true };
     let nextStepAt = 0;
     let dirty = false;
@@ -335,6 +337,15 @@
         settings.showMove = showMove.checked;
         markDirty();
     });
+
+    for (const [link, page] of pages) {
+        link.addEventListener("click", () => {
+            page.style.display = "block";
+        });
+        page.querySelector(".pageBack").addEventListener("click", () => {
+            page.style.display = "none";
+        });
+    }
 
     editorModal.addEventListener("click", (evt) => {
         if (evt.target == editorModal) {
