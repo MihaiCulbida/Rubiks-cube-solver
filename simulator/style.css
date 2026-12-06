@@ -5,6 +5,9 @@ body {
     text-align: center;
     font-family: Arial, Helvetica, sans-serif;
     user-select: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 canvas {
@@ -100,14 +103,15 @@ canvas:active {
 }
 
 #footer {
-    position: fixed;
-    left: 16px;
-    bottom: 12px;
+    margin-top: auto;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    padding: 16px;
     font-size: 14px;
     color: #888;
+    text-align: left;
 }
 
 #footer a,
