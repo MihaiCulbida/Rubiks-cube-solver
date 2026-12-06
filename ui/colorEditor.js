@@ -75,7 +75,11 @@ class ColorEditor {
 
     #addEventListeners() {
         this.canvas.addEventListener("click", (evt) => {
-            const point = new Point(evt.offsetX, evt.offsetY);
+            const rect = this.canvas.getBoundingClientRect();
+            const point = new Point(
+                (evt.clientX - rect.left) * this.canvas.width / rect.width,
+                (evt.clientY - rect.top) * this.canvas.height / rect.height
+            );
             this.cube.paint(point, this.viewport, this.color);
         });
         this.prevButton.addEventListener("click", () => {
