@@ -49,6 +49,14 @@
     height: auto;
 }
 
+
+@media (pointer: coarse) {
+    #controls button[data-move] {
+        width: 44px;
+        height: 40px;
+    }
+}
+
 @media (max-width: 640px) {
     #stage {
         padding: 0 12px;
@@ -159,5 +167,20 @@
 
     .pageContent h1 {
         font-size: 34px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    h1 {
+        display: none;
+    }
+
+    #myCanvas {
+        width: min(100%, 70vh);
+    }
+
+    #editorBox,
+    #cameraBox {
+        max-width: 420px;
     }
 }
