@@ -1,0 +1,50 @@
+#stage {
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+#myCanvas {
+    width: min(100%, 75vh);
+    height: auto;
+    margin: 0 auto;
+}
+
+#editorModal,
+#cameraModal,
+#settingsModal {
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+#editorBox {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 602px;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+#editorView {
+    min-width: 0;
+}
+
+#editorView canvas {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+}
+
+#cameraBox {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 482px;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+#cameraBox canvas {
+    width: 100%;
+    height: auto;
+}
