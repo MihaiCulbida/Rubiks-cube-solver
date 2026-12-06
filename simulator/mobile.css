@@ -48,3 +48,116 @@
     width: 100%;
     height: auto;
 }
+
+@media (max-width: 640px) {
+    #stage {
+        padding: 0 12px;
+    }
+
+    #myCanvas {
+        width: min(100%, 75vh);
+    }
+
+    h1 {
+        font-size: 26px;
+        margin: 16px 48px 12px;
+    }
+
+    #settingsBtn {
+        top: 8px;
+        right: 8px;
+        width: 40px;
+        height: 40px;
+        padding: 4px;
+    }
+
+    .pageContent {
+        padding: 80px 20px 48px;
+    }
+
+    .pageContent h1 {
+        margin: 0 0 32px;
+        font-size: 40px;
+    }
+
+    .pageSection p,
+    .pageSection li {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 480px) {
+    #panel {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #panel #controls {
+        flex: 1 1 auto;
+        margin-right: 0;
+        padding-bottom: 12px;
+    }
+
+    #controls #solveBtn {
+        padding: 0 20px;
+        font-size: 16px;
+    }
+
+    #controls #movesBox {
+        gap: 8px;
+    }
+
+    #movesBox button {
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+    }
+
+    #moveCounter {
+        min-width: 52px;
+        font-size: 16px;
+    }
+
+    #editorBox {
+        padding: 44px 8px 12px;
+    }
+
+    #editorView {
+        gap: 6px;
+    }
+
+    #editorView > button {
+        width: 32px;
+        height: 56px;
+        font-size: 18px;
+    }
+
+    #palette {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #palette button {
+        width: 40px;
+        height: 40px;
+    }
+
+    #palette #cameraBtn {
+        width: 40px;
+        height: 40px;
+        margin-left: 0;
+    }
+
+    #cameraActions button {
+        padding: 0 18px;
+    }
+
+    #settingsBox {
+        width: 100%;
+    }
+
+    .pageContent h1 {
+        font-size: 34px;
+    }
+}
