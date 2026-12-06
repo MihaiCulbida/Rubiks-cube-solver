@@ -68,7 +68,11 @@
 
     h1 {
         font-size: 26px;
-        margin: 16px 48px 12px;
+        margin: 16px 48px 20px;
+    }
+
+    #panel {
+        margin-top: 16px;
     }
 
     #settingsBtn {
@@ -167,6 +171,20 @@
 
     .pageContent h1 {
         font-size: 34px;
+    }
+
+    #editBtn,
+    #movesBox button {
+        width: 40px;
+        height: 40px;
+        padding: 6px;
+    }
+
+    #clearBtn,
+    #controls #solveBtn {
+        height: 40px;
+        padding: 0 16px;
+        font-size: 15px;
     }
 }
 
