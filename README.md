@@ -5,6 +5,9 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
  
 - Color editor: paint the 54 stickers face by face, with a color palette and previous/next face navigation.
 - Camera scan: point the camera at a face and the 9 colors are detected and applied automatically.
+- Cube validation: clear error messages for impossible cubes (wrong color counts, duplicate pieces, twisted corners, flipped edges, swapped pieces).
+- Two-phase solver that finds a short solution and keeps improving it for a fraction of a second.
+- Step by step playback with previous/next buttons, a move counter and the current move shown under the cube.
 
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
