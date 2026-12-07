@@ -8,7 +8,10 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 - Cube validation: clear error messages for impossible cubes (wrong color counts, duplicate pieces, twisted corners, flipped edges, swapped pieces).
 - Two-phase solver that finds a short solution and keeps improving it for a fraction of a second.
 - Step by step playback with previous/next buttons, a move counter and the current move shown under the cube.
-
+- Auto play: runs one move every N seconds, with adjustable interval and turn speed.
+- Progress is saved in the browser, so a refresh keeps the cube colors, the solution, the current step, the editor state, the view and the settings.
+- Clear button to reset all stickers to gray.
+  
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
 Solver live at [mihaiculbida.github.io/Rubiks-cube-solver](https://mihaiculbida.github.io/Rubiks-cube-solver)
