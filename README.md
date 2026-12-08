@@ -16,6 +16,7 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
  
 - Interactive 3D cube rendered on a 2D canvas.
 - Drag to rotate the view, scroll or pinch to zoom.
+- Face moves (U, D, L, R, F, B), middle slices (M, E, S) and their inverses.
   
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
