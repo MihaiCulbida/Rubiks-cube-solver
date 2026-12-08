@@ -11,6 +11,11 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 - Auto play: runs one move every N seconds, with adjustable interval and turn speed.
 - Progress is saved in the browser, so a refresh keeps the cube colors, the solution, the current step, the editor state, the view and the settings.
 - Clear button to reset all stickers to gray.
+
+## Simulator
+ 
+- Interactive 3D cube rendered on a 2D canvas.
+- Drag to rotate the view, scroll or pinch to zoom.
   
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
