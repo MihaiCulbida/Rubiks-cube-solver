@@ -22,7 +22,10 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
  
 | Move | Meaning |
 | --- | --- |
-| U, D, L, R, F, B |
+| U, D, L, R, F, B | Turn the Up, Down, Left, Right, Front or Back face 90° clockwise |
+| R' | Counterclockwise quarter turn |
+| R2 | Half turn |
+| M, E, S | Middle slices between L/R, U/D and F/B |
 
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
