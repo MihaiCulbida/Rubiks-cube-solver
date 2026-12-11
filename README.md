@@ -32,8 +32,10 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 Everything runs in the browser. Cube data and settings are stored only in local storage on your device. The camera is used only while the scanner is open, and images are never saved or uploaded.
 
 ## Report a bug
- 
+
 Open an issue in the [issues section](https://github.com/MihaiCulbida/Rubiks-cube-solver/issues) of the repository.
+
+---
 
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
