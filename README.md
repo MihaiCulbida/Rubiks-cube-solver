@@ -29,6 +29,7 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 
 ## How the solver works
 
+1. The cube colors are converted into a cubie representation (corner and edge permutation and orientation).
 
 ## Privacy
 
