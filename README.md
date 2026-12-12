@@ -27,6 +27,9 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 | R2 | Half turn |
 | M, E, S | Middle slices between L/R, U/D and F/B |
 
+## How the solver works
+
+
 ## Privacy
 
 Everything runs in the browser. Cube data and settings are stored only in local storage on your device. The camera is used only while the scanner is open, and images are never saved or uploaded.
