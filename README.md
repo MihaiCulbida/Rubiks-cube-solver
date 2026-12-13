@@ -31,7 +31,7 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 
 1. The cube colors are converted into a cubie representation (corner and edge permutation and orientation).
 2. Phase 1 searches for moves that bring the cube into the subgroup where corner twist, edge flip and the middle-layer edges are solved.
-
+3. Phase 2 finishes the solve using only U, D, U2, D2, R2, L2, F2 and B2.
 
 ## Privacy
 
