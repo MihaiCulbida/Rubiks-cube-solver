@@ -33,7 +33,7 @@ Rubik's Cube Solver is a web application that helps users solve a Rubik's Cube s
 2. Phase 1 searches for moves that bring the cube into the subgroup where corner twist, edge flip and the middle-layer edges are solved.
 3. Phase 2 finishes the solve using only U, D, U2, D2, R2, L2, F2 and B2.
 4. Move tables and pruning tables are generated on the first solve and guide an IDA* search.
-
+5. The result is verified by applying it to the original cube before it is shown.
 
 ## Privacy
 
