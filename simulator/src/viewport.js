@@ -79,7 +79,7 @@ class Viewport {
     }
 
     #handleMouseMove(evt) {
-        if (!this.drag.active) {
+        if (!this.drag.active || evt.pointerId != this.drag.id) {
             return;
         }
         const sensitivity = 0.01;
