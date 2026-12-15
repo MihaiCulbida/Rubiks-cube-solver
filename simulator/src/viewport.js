@@ -65,10 +65,14 @@ class Viewport {
     }
 
     #handleMouseDown(evt) {
+        if (this.drag.active) {
+            return;
+        }
         if (evt.pointerType == "mouse" && evt.button != 0) {
             return;
         }
         this.drag.active = true;
+        this.drag.id = evt.pointerId;
         this.drag.x = evt.clientX;
         this.drag.y = evt.clientY;
         this.canvas.setPointerCapture(evt.pointerId);
