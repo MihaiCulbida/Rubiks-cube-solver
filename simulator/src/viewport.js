@@ -99,6 +99,9 @@ class Viewport {
     }
 
     #handleMouseUp(evt) {
+        if (evt.pointerId != this.drag.id) {
+            return;
+        }
         this.drag.active = false;
     }
 
