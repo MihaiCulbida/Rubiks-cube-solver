@@ -31,8 +31,8 @@ const FILES = [
     "simulator/img/settings.png",
     "simulator/img/camera.png",
     "simulator/img/scramble.png",
-    "icons/icon-192.png",
-    "icons/icon-512.png"
+    "icons/rubik192.png",
+    "icons/rubik512.png"
 ];
 
 self.addEventListener("install", (evt) => {
