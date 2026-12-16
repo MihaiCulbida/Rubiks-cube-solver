@@ -171,6 +171,10 @@
         cube.draw(ctx, viewport);
         requestAnimationFrame(animate);
     }
+
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("../sw.js");
+    }
 </script>
 </body>
 </html>
