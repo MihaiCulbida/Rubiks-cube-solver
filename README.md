@@ -47,4 +47,4 @@ Open an issue in the [issues section](https://github.com/MihaiCulbida/Rubiks-cub
 
 Simulator live at [mihaiculbida.github.io/Rubiks-cube-solver/simulator](https://mihaiculbida.github.io/Rubiks-cube-solver/simulator)
 
-Solver live at [mihaiculbida.github.io/Rubiks-cube-solver](https://mihaiculbida.github.io/Rubiks-cube-solver)
+Solver live at [rubiks-cubie-solver](https://rubiks-cubie-solver.vercel.app/)
